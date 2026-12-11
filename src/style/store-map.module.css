@@ -1,0 +1,43 @@
+/* Height comes from the parent via className. */
+.map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--oishii-border);
+  border-radius: var(--oishii-radius-medium);
+  background: var(--oishii-photo-background);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.fallback p {
+  margin: 0;
+  color: var(--oishii-muted);
+  font-size: 14px;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--oishii-font-sans);
+}
+
+.popup strong {
+  color: var(--oishii-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.popup span {
+  color: var(--oishii-muted);
+  font-size: 11px;
+}
