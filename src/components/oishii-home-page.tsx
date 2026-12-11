@@ -31,25 +31,6 @@ const craftItems = [
   },
 ];
 
-const seasonalSets = [
-  {
-    name: "名物 天ぷらうどん御膳",
-    englishName: "Tempura Udon Set",
-    description: "うどんに小鉢と季節の天ぷらを添えた、人気の御膳。",
-    price: "¥1,480",
-    image: "/foods/oishii-home/seasonal-tempura-set.jpg",
-    alt: "うどんと天ぷら、小鉢を並べた御膳",
-  },
-  {
-    name: "釜揚げうどんと天ぷらセット",
-    englishName: "Hakama-age Set",
-    description: "もちもちの釜揚げうどんを、揚げたて野菜と一緒に。",
-    price: "¥1,350",
-    image: "/foods/oishii-home/seasonal-udon-set.jpg",
-    alt: "ねぎなどの薬味を添えたうどん",
-  },
-];
-
 const reviews = [
   {
     quote: "コシが強く、出汁が本当に美味しい！",
@@ -166,6 +147,7 @@ function SectionHeading({ id, title, english }: { id: string; title: string; eng
 
 export default function OishiiHomePage({ clerkEnabled, menuItems }: { clerkEnabled: boolean; menuItems: MenuItem[] }) {
   const cartCount = useCartCount();
+  const setItems = menuItems.filter((item) => item.category === "set");
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -384,26 +366,42 @@ export default function OishiiHomePage({ clerkEnabled, menuItems }: { clerkEnabl
         </div>
       </section>
 
-      <section aria-labelledby="seasonal-title" className={styles.seasonalSection} id="seasonal">
-        <div className={styles.contentWidth}>
-          <SectionHeading id="seasonal-title" title="今季限定・お薦め御膳" english="Seasonal Set Menus" />
-          <div className={styles.seasonalCards}>
-            {seasonalSets.map((set) => (
-              <article className={styles.seasonalCard} key={set.name}>
-                <div className={styles.seasonalPhoto}>
-                  <Image alt={set.alt} fill sizes="(max-width: 700px) 38vw, 18vw" src={set.image} />
-                </div>
-                <div className={styles.seasonalCopy}>
-                  <h3>{set.name}</h3>
-                  <p className={styles.menuEnglish}>{set.englishName}</p>
-                  <p>{set.description}</p>
-                  <strong>{set.price}</strong>
-                </div>
-              </article>
-            ))}
+      {setItems.length > 0 && (
+        <section aria-labelledby="seasonal-title" className={styles.seasonalSection} id="seasonal">
+          <div className={styles.contentWidth}>
+            <SectionHeading id="seasonal-title" title="お薦め御膳" english="Set Menus" />
+            <div className={styles.seasonalCards}>
+              {setItems.map((set) => (
+                <article className={styles.seasonalCard} key={set.id}>
+                  <div className={styles.seasonalPhoto}>
+                    <Image alt={set.name} fill sizes="(max-width: 700px) 38vw, 18vw" src={set.imageUrl} />
+                  </div>
+                  <div className={styles.seasonalCopy}>
+                    <h3>{set.name}</h3>
+                    <p className={styles.menuEnglish}>{set.englishName}</p>
+                    <p>{set.description}</p>
+                    <div className={styles.seasonalFooter}>
+                      <strong>{formatYen(set.priceYen)}</strong>
+                      <button
+                        aria-label={justAddedId === set.id ? `${set.name}をカートに追加しました` : `${set.name}をカートに追加`}
+                        className={`${styles.addButton} ${styles.seasonalAddButton}`}
+                        onClick={() => {
+                          cartActions.add(set.id);
+                          setJustAddedId(set.id);
+                        }}
+                        title={justAddedId === set.id ? "追加しました" : "カートに追加"}
+                        type="button"
+                      >
+                        <Icon name={justAddedId === set.id ? "check" : "cart"} size={13} />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section aria-labelledby="store-title" className={styles.storeSection} id="store">
         <div className={styles.contentWidth}>

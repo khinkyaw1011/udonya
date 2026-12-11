@@ -837,8 +837,22 @@
   line-height: var(--oishii-line-height-body);
 }
 
-.seasonalCopy > strong {
+.seasonalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oishii-space-3);
+  width: 100%;
+  margin-top: auto;
+}
+
+.seasonalFooter > strong {
   font-size: var(--oishii-font-size-15);
+}
+
+.seasonalAddButton {
+  position: static;
+  flex: none;
 }
 
 .storeCard {
